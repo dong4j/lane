@@ -3,7 +3,7 @@ import ServiceManagement
 import SwiftUI
 import UserNotifications
 
-/// Appearance and presentation reflect shared app state. Login and notification status come from macOS.
+/// Appearance reflects shared app state. Login and notification status come from macOS.
 struct GeneralSettings: View {
     @Bindable var preferences: LanePreferences
     let demo: Bool
@@ -35,11 +35,6 @@ struct GeneralSettings: View {
                 if preferences.language != L10n.launchedLanguage {
                     Text(L10n.text("The language changes the next time you open Lane.", "下次启动 Lane 时应用所选语言。"))
                         .font(.caption).foregroundStyle(.secondary)
-                }
-                Picker(L10n.text("Show Lane in", "Lane 显示位置"), selection: $preferences.presentation) {
-                    Text(L10n.text("Dock and Menu Bar", "程序坞与菜单栏")).tag(LanePreferences.Presentation.both)
-                    Text(L10n.text("Dock Only", "仅程序坞")).tag(LanePreferences.Presentation.dockOnly)
-                    Text(L10n.text("Menu Bar Only", "仅菜单栏")).tag(LanePreferences.Presentation.menuBarOnly)
                 }
                 loginItem
             }

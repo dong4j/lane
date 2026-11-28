@@ -15,19 +15,16 @@ struct SettingsTests {
 
         let preferences = LanePreferences(defaults: defaults)
         #expect(preferences.appearance == .dark)
-        #expect(preferences.presentation == .both)
         #expect(preferences.reconnectOnWake)
         #expect(preferences.sshPath == "/usr/bin/ssh")
 
         preferences.language = .chinese
-        preferences.presentation = .menuBarOnly
         preferences.reconnectOnWake = false
         preferences.notifyOnConnect = true
         preferences.customSSHPath = "/opt/homebrew/bin/ssh"
 
         let reloaded = LanePreferences(defaults: defaults)
         #expect(reloaded.language == .chinese)
-        #expect(reloaded.presentation == .menuBarOnly)
         #expect(!reloaded.reconnectOnWake)
         #expect(reloaded.notifyOnConnect)
         #expect(reloaded.sshPath == "/opt/homebrew/bin/ssh")

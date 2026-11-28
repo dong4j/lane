@@ -16,16 +16,6 @@ struct LaneApp: App {
         }
     }
 
-    private var menuBarVisible: Binding<Bool> {
-        Binding(
-            get: { preferences.presentation != .dockOnly },
-            set: { inserted in
-                // Removing the status item in macOS leaves a Dock entry to recover Settings.
-                if !inserted, preferences.presentation != .dockOnly { preferences.presentation = .dockOnly }
-            }
-        )
-    }
-
     var body: some Scene {
         Window("Lane", id: "main") {
             MainWindow(model: delegate.model)
@@ -34,7 +24,6 @@ struct LaneApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 960, height: 620)
         .windowResizability(.contentMinSize)
-        .onChange(of: preferences.presentation) { delegate.applyPresentation() }
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button(L10n.text("New Tunnel", "新建隧道")) {
@@ -49,7 +38,7 @@ struct LaneApp: App {
             }
         }
 
-        MenuBarExtra(isInserted: menuBarVisible) {
+        MenuBarExtra {
             LaneMenuPanel(model: delegate.model)
         } label: {
             Image(systemName: delegate.model.manager.hasConnectedSession ? "point.3.connected.trianglepath.dotted" : "arrow.left.arrow.right")
@@ -72,7 +61,7 @@ final class LaneDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCen
     })
 
     func applicationWillFinishLaunching(_ notification: Notification) {
-        applyPresentation()
+        NSApp.setActivationPolicy(.accessory)
         DistributedNotificationCenter.default().addObserver(
             self, selector: #selector(activateExistingInstance(_:)), name: LaneInstance.activation,
             object: LaneInstance.user, suspensionBehavior: .deliverImmediately
@@ -107,10 +96,6 @@ final class LaneDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCen
     /// Both Finder and a rejected second process can restore the existing SwiftUI scene.
     @objc private func activateExistingInstance(_ notification: Notification) {
         model.showMainWindow()
-    }
-
-    func applyPresentation() {
-        NSApp.setActivationPolicy(model.preferences.presentation == .menuBarOnly ? .accessory : .regular)
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,

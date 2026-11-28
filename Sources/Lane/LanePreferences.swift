@@ -6,7 +6,6 @@ import Observation
 @Observable
 final class LanePreferences {
     enum Appearance: String, CaseIterable { case system, light, dark }
-    enum Presentation: String, CaseIterable { case both, dockOnly, menuBarOnly }
 
     enum Language: String, CaseIterable {
         case system, chinese = "zh-Hans", english = "en"
@@ -17,9 +16,6 @@ final class LanePreferences {
     @ObservationIgnored private let defaults: UserDefaults?
     var appearance: Appearance {
         didSet { defaults?.set(appearance.rawValue, forKey: "lane.appearance") }
-    }
-    var presentation: Presentation {
-        didSet { defaults?.set(presentation.rawValue, forKey: "lane.presentation") }
     }
     var language: Language {
         didSet { defaults?.set(language.rawValue, forKey: Language.key) }
@@ -40,7 +36,6 @@ final class LanePreferences {
     init(defaults: UserDefaults? = nil) {
         self.defaults = defaults
         appearance = Appearance(rawValue: defaults?.string(forKey: "lane.appearance") ?? "") ?? .system
-        presentation = Presentation(rawValue: defaults?.string(forKey: "lane.presentation") ?? "") ?? .both
         language = Language(rawValue: defaults?.string(forKey: Language.key) ?? "") ?? .system
         notifyOnConnect = defaults?.bool(forKey: "lane.notifyOnConnect") ?? false
         notifyOnFailure = defaults?.bool(forKey: "lane.notifyOnFailure") ?? false
