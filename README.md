@@ -14,10 +14,12 @@
   <a href="https://github.com/dong4j/lane/actions/workflows/macos.yml"><img src="https://github.com/dong4j/lane/actions/workflows/macos.yml/badge.svg" alt="macOS CI"></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-dark.png">
-  <img src="docs/screenshots/main-light.png" width="960" alt="Lane main window showing the path from a local PostgreSQL entry through an SSH host to the database">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-dark.png">
+    <img src="docs/screenshots/main-light.png" width="960" alt="Lane main window showing the path from a local PostgreSQL entry through an SSH host to the database">
+  </picture>
+</p>
 
 ## What Lane does
 
@@ -27,7 +29,9 @@
 - **Let Agents request a local forward through MCP.** Enable Agent Access and copy a setup for your client. Review who requested a route, end a lease, and look up its history in Lane.
 - **Bring existing profiles.** Preview imports from `~/.ssh/config`, Lane or Porthole backups, and compatible Codinn exports. Lane runs OpenSSH and uses macOS Keychain for saved credentials.
 
-<img src="docs/screenshots/menu.png" width="294" alt="Lane menu bar with saved and discovered tunnels">
+<p align="center">
+  <img src="docs/screenshots/menu.png" alt="Lane menu bar with saved and discovered tunnels">
+</p>
 
 Screenshots show Lane's native views with sample data. The app supports light and dark appearance, English, and Simplified Chinese.
 

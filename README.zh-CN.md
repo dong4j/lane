@@ -14,10 +14,12 @@
   <a href="https://github.com/dong4j/lane/actions/workflows/macos.yml"><img src="https://github.com/dong4j/lane/actions/workflows/macos.yml/badge.svg" alt="macOS CI"></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-dark.zh-CN.png">
-  <img src="docs/screenshots/main-light.zh-CN.png" width="960" alt="Lane 主窗口显示从本机 PostgreSQL 入口经过 SSH 主机到数据库的转发路径">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/main-dark.zh-CN.png">
+    <img src="docs/screenshots/main-light.zh-CN.png" width="960" alt="Lane 主窗口显示从本机 PostgreSQL 入口经过 SSH 主机到数据库的转发路径">
+  </picture>
+</p>
 
 ## Lane 可以做什么
 
@@ -27,7 +29,9 @@
 - **让 Agent 通过 MCP 申请本地转发。** 开启 Agent 接入并复制客户端配置，即可在 Lane 里查看申请、结束连接并追溯历史。
 - **继续使用现有配置。** 支持预览导入 `~/.ssh/config`、Lane 或 Porthole 备份，以及兼容的 Codinn 导出。Lane 使用 OpenSSH，已保存的凭据由 macOS 钥匙串管理。
 
-<img src="docs/screenshots/menu.zh-CN.png" width="294" alt="Lane 菜单栏面板，列出已保存的隧道和本机发现的会话">
+<p align="center">
+  <img src="docs/screenshots/menu.zh-CN.png" alt="Lane 菜单栏面板，列出已保存的隧道和本机发现的会话">
+</p>
 
 截图来自 Lane 的原生界面，使用演示数据。应用支持浅色、深色、英文和简体中文。
 
