@@ -66,7 +66,7 @@ struct MainWindow: View {
                     ForEach(model.matchingTunnels) { tunnel in managedRow(tunnel) }
                     if model.store.tunnels.isEmpty, !model.externalSessions.isEmpty, model.query.isEmpty {
                         Button { model.previewSSHConfig() } label: {
-                            Label(L10n.text("Import SSH Configuration…", "导入 SSH 配置…"), systemImage: "square.and.arrow.down")
+                            Label(L10n.text("Import…", "导入 SSH 配置…"), systemImage: "square.and.arrow.down")
                         }
                         .buttonStyle(LaneButtonStyle(kind: .subtle))
                         .padding(.leading, 3)
