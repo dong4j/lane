@@ -30,6 +30,7 @@ struct LaneStyle {
     var accent: Color { Color(rgb: dark ? 0xBEB0FF : 0x5B49C8) }
     var selected: Color { Color(rgb: dark ? 0x332E50 : 0xE7E3F7) }
     var positive: Color { Color(rgb: dark ? 0x8ED7BA : 0x236E55) }
+    var connectedDot: Color { Color(rgb: dark ? 0x56D889 : 0x008237) }
     var positiveFill: Color { Color(rgb: dark ? 0x203D38 : 0xE3F2E8) }
     var warning: Color { Color(rgb: dark ? 0xF3C486 : 0x8C5116) }
     var warningFill: Color { Color(rgb: dark ? 0x3E3329 : 0xF8EDDC) }

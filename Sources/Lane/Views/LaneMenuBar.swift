@@ -24,6 +24,7 @@ struct LaneMenuBar: View {
     let model: LaneModel
     @State private var expandedManaged: Set<UUID> = []
     @State private var expandedExternal: Set<Int32> = []
+    @State private var contentVisible = false
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
     @Environment(\.colorScheme) private var scheme
@@ -37,18 +38,25 @@ struct LaneMenuBar: View {
             ScrollView {
                 groups
                     .padding(.bottom, 8)
+                    .padding(.trailing, 14)
             }
             .frame(maxHeight: 388)
             .fixedSize(horizontal: false, vertical: true)
             footer
         }
+        .opacity(contentVisible ? 1 : 0)
+        .offset(y: contentVisible ? 0 : -4)
         .font(.system(size: 12))
         .padding(.horizontal, 10)
         .frame(width: 362)
         .background(style.surface)
         .foregroundStyle(style.text)
         .tint(style.accent)
-        .onAppear { model.refreshDiscovery() }
+        .onAppear {
+            model.refreshDiscovery()
+            withAnimation(reduceMotion ? nil : LaneMotion.crossfade) { contentVisible = true }
+        }
+        .onDisappear { contentVisible = false }
     }
 
     /// The panel hugs the visible groups and scrolls only when they exceed the available height.
@@ -268,7 +276,7 @@ struct LaneMenuBar: View {
         let title = rowLabel(tunnel.displayName, detail: detail, icon: icon,
                              ink: current.isFailure ? style.warning : style.ink(kind),
                              fill: current.isFailure ? style.warningFill : style.tile(kind),
-                             status: current.isFailure ? style.warning : current.isConnected ? style.positive : style.secondary)
+                             status: current.isFailure ? style.warning : current.isConnected ? style.connectedDot : style.secondary)
         return VStack(spacing: 3) {
             ZStack {
                 if expandable {
@@ -322,7 +330,7 @@ struct LaneMenuBar: View {
             : L10n.text("Listening · \(listeners.count) entries", "本机监听 · \(listeners.count) 个入口")
         let title = rowLabel(session.host ?? "OpenSSH", detail: detail, icon: "terminal",
                              ink: style.ink(.local), fill: style.tile(.local),
-                             status: listeners.isEmpty ? style.warning : style.positive)
+                             status: listeners.isEmpty ? style.warning : style.connectedDot)
         let expanded = expansion(of: session.id, in: $expandedExternal)
         let openDetails = {
             model.selection = .external(session.id)
@@ -376,7 +384,7 @@ struct LaneMenuBar: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.system(size: 13, weight: .semibold))
                 HStack(spacing: 5) {
-                    Circle().fill(status).frame(width: 4, height: 4).accessibilityHidden(true)
+                    Circle().fill(status).frame(width: 6, height: 6).accessibilityHidden(true)
                     Text(detail).font(.system(size: 11)).foregroundStyle(style.secondary)
                 }
             }

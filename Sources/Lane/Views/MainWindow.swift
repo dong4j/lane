@@ -216,7 +216,7 @@ struct MainWindow: View {
                             kind == .remote ? "macwindow" : kind.routeIcon,
                           ink: state.isFailure ? style.warning : style.ink(kind),
                           tile: state.isFailure ? style.warningFill : style.tile(kind),
-                          status: state.isFailure ? style.warning : state.isConnected ? style.positive : style.secondary,
+                          status: state.isFailure ? style.warning : state.isConnected ? style.connectedDot : style.secondary,
                           selection: .managed(tunnel.id))
     }
 
@@ -225,7 +225,7 @@ struct MainWindow: View {
         let subtitle = count > 0 ? L10n.text("Listening · \(count) entries", "本机监听 · \(count) 个入口")
             : L10n.text("Remote unverified", "远端未核实")
         return sidebarRow(title: session.host ?? "OpenSSH", subtitle: subtitle, icon: "terminal",
-                          ink: style.ink(.local), tile: style.tile(.local), status: count > 0 ? style.positive : style.secondary,
+                          ink: style.ink(.local), tile: style.tile(.local), status: count > 0 ? style.connectedDot : style.warning,
                           selection: .external(session.id))
     }
 
@@ -245,7 +245,7 @@ struct MainWindow: View {
                 }
                 .lineLimit(1)
                 Spacer(minLength: 2)
-                Circle().fill(status).frame(width: 5, height: 5)
+                Circle().fill(status).frame(width: 7, height: 7)
             }
             .padding(.horizontal, 7)
             .frame(height: 45)
