@@ -4,7 +4,7 @@ import SwiftUI
 struct LaneDisclosureRow<Content: View>: View {
     @Binding var isExpanded: Bool
     var minHeight: CGFloat = 28
-    var inset: CGFloat = 0
+    var inset: CGFloat = 8
     @ViewBuilder let content: () -> Content
 
     var body: some View {
