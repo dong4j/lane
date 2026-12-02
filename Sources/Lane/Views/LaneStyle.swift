@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import LaneCore
 
@@ -202,43 +203,16 @@ struct LaneButtonStyle: ButtonStyle {
     }
 }
 
-/// Lane's compact route mark uses the same continuous line in every surface.
+/// Uses the original artwork so in-app branding retains its intended appearance.
 struct LaneGlyph: View {
     var size: CGFloat = 28
-    var tinted = true
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let style = LaneStyle(scheme: scheme)
-        ZStack {
-            RoundedRectangle(cornerRadius: size * 0.29).fill(tinted ? style.accent : style.selected)
-            RouteMark().stroke(tinted ? (style.dark ? Color(rgb: 0x211749) : .white) : style.accent,
-                               style: StrokeStyle(lineWidth: size * 0.055, lineCap: .round, lineJoin: .round))
-                .frame(width: size * 0.56, height: size * 0.56)
-        }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
-    }
-
-    private struct RouteMark: Shape {
-        func path(in rect: CGRect) -> Path {
-            let width = rect.width, height = rect.height
-            let first = CGPoint(x: width * 0.79, y: height * 0.19)
-            let last = CGPoint(x: width * 0.21, y: height * 0.81)
-            let radius = width * 0.14
-            var route = Path()
-            route.move(to: CGPoint(x: first.x - radius, y: first.y))
-            route.addLine(to: CGPoint(x: width * 0.25, y: first.y))
-            route.addQuadCurve(to: CGPoint(x: width * 0.09, y: height * 0.34), control: CGPoint(x: width * 0.09, y: first.y))
-            route.addQuadCurve(to: CGPoint(x: width * 0.25, y: height * 0.5), control: CGPoint(x: width * 0.09, y: height * 0.5))
-            route.addLine(to: CGPoint(x: width * 0.75, y: height * 0.5))
-            route.addQuadCurve(to: CGPoint(x: width * 0.91, y: height * 0.66), control: CGPoint(x: width * 0.91, y: height * 0.5))
-            route.addQuadCurve(to: CGPoint(x: width * 0.75, y: last.y), control: CGPoint(x: width * 0.91, y: last.y))
-            route.addLine(to: CGPoint(x: last.x + radius, y: last.y))
-            for center in [first, last] {
-                route.addEllipse(in: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
-            }
-            return route
-        }
+        Image(nsImage: NSImage(named: "LaneIcon") ?? NSApp.applicationIconImage)
+            .resizable()
+            .interpolation(.high)
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 }

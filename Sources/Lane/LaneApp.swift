@@ -6,6 +6,10 @@ import UserNotifications
 struct LaneApp: App {
     @NSApplicationDelegateAdaptor(LaneDelegate.self) private var delegate
 
+    /// AppKit uses the Template suffix to tint the bundled image for the menu bar.
+    private static let menuBarIcon = NSImage(named: "LaneMenuBarTemplate").map(Image.init(nsImage:))
+        ?? Image(systemName: "arrow.left.arrow.right")
+
     private var preferences: LanePreferences { delegate.model.preferences }
 
     private var preferredScheme: ColorScheme? {
@@ -41,7 +45,7 @@ struct LaneApp: App {
         MenuBarExtra {
             LaneMenuPanel(model: delegate.model)
         } label: {
-            Image(systemName: delegate.model.manager.hasConnectedSession ? "point.3.connected.trianglepath.dotted" : "arrow.left.arrow.right")
+            Self.menuBarIcon
                 .accessibilityLabel("Lane")
         }
         .menuBarExtraStyle(.window)

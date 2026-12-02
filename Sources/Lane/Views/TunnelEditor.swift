@@ -149,7 +149,7 @@ struct TunnelEditor: View {
 
     private var titleBar: some View {
         HStack(spacing: 11) {
-            LaneGlyph(size: 32, tinted: false)
+            LaneGlyph(size: 32)
             Text(isNew ? L10n.text("New Tunnel", "新建隧道") : L10n.text("Edit Tunnel", "编辑隧道"))
                 .font(.system(size: 22, weight: .medium))
                 .accessibilityAddTraits(.isHeader)

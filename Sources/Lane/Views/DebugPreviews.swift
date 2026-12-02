@@ -55,7 +55,7 @@ enum DebugPreviews {
                 try render(LaneMenuBar(model: model, previewExpandedSession: session.id), size: menuSize, scheme: .dark,
                            fitHeight: true, to: output.appending(path: "menu-discovery-dark-expanded.png"))
             }
-            let icon = ImageRenderer(content: LaneGlyph(size: 822)
+            let icon = ImageRenderer(content: LaneGlyph(size: 1024)
                 .frame(width: 1024, height: 1024).environment(\.colorScheme, .light))
             if let image = icon.cgImage,
                let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) {

@@ -13,7 +13,7 @@ struct EmptyLibrary: View {
             VStack(alignment: .leading, spacing: 17) {
                 Text(L10n.text("Tunnels", "隧道")).font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(style.secondary).frame(height: 32)
-                LaneGlyph(size: 42, tinted: false)
+                LaneGlyph(size: 42)
                 VStack(alignment: .leading, spacing: 7) {
                     Text(L10n.text("Choose a forwarding type", "选择一种转发方式"))
                         .font(.system(size: 28, weight: .semibold)).accessibilityAddTraits(.isHeader)

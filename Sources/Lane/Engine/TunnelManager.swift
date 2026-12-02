@@ -104,8 +104,6 @@ final class TunnelManager {
 
     var connectedCount: Int { store.tunnels.filter { state($0.id).isConnected }.count }
 
-    var hasConnectedSession: Bool { runtimes.values.contains { $0.state == .connected } }
-
     func connect(_ id: UUID) {
         guard let tunnel = store.tunnel(id) else { return }
         applyManualConnection(tunnel)

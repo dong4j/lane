@@ -101,10 +101,7 @@ struct LaneSettings: View {
         let homepage = (bundle.object(forInfoDictionaryKey: "LaneProjectURL") as? String).flatMap(URL.init(string:))
         let license = bundle.url(forResource: "Porthole-MIT", withExtension: "txt")
         return VStack(spacing: 10) {
-            Image(nsImage: NSApp.applicationIconImage)
-                .resizable()
-                .frame(width: 82, height: 82)
-                .accessibilityHidden(true)
+            LaneGlyph(size: 82)
             Text("Lane").font(.title.weight(.semibold))
             Text(L10n.text("Version \(version)", "版本 \(version)"))
                 .font(.callout.monospacedDigit())
